@@ -42,14 +42,14 @@ main:
 	
 	# Caso a diferenca entre os anos seja menor ou igual a 1000:
 	exit: 
-	move $t3, $s0 # Menor ano alocado a $t3 para servir de indice
+	addi $t3, $s0, 1 # Menor ano alocado a $t3 para servir de indice comecando a partir do (ano + 1)
 	li $v0, 4
 	la $a0, msg4
 	syscall
 	
 	# Loop chama a funcao verificaBissexto, enquanto o valor do indice for menor ou igual a $s1
 	for:
-	ble $t3, $s1, seMenorOuIgual
+	blt  $t3, $s1, seMenorOuIgual
 	li $v0, 10
 	syscall
 	
